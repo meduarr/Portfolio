@@ -80,6 +80,9 @@
           <a href="#inicio" class="nav__link is-active" data-i18n="nav.home"
             >início</a
           >
+          <a href="#sobre" class="nav__link" data-i18n="nav.about"
+            >sobre</a
+          >
           <a href="#tecnologias" class="nav__link" data-i18n="nav.skills"
             >skills</a
           >
@@ -274,7 +277,7 @@
 
         <!-- Indicador de rolagem -->
         <a
-          href="#tecnologias"
+          href="#sobre"
           class="scroll-hint"
           aria-label="Rolar para a próxima seção"
           data-i18n-attr="aria-label:hero.scrollLabel"
@@ -284,12 +287,57 @@
       </section>
 
       <!-- =========================================================
+         2.1 SOBRE MIM
+         ========================================================= -->
+      <section class="section" id="sobre">
+        <div class="container">
+          <header class="section__head reveal">
+            <span class="section__index">01.</span>
+            <h2 class="section__title" data-i18n="about.title">Sobre Mim</h2>
+            <p class="section__subtitle" data-i18n="about.subtitle">
+              Um pouco de quem está por trás do código.
+            </p>
+          </header>
+
+          <div class="about">
+            <!-- Cartão de código (estilo editor) -->
+            <figure class="code-card reveal">
+              <figcaption class="code-card__bar">
+                <span class="code-card__dots" aria-hidden="true"
+                  ><i></i><i></i><i></i
+                ></span>
+                <span class="code-card__file">sobre-mim.js</span>
+              </figcaption>
+              <pre class="code-card__body"><code><span class="tk-key">const</span> <span class="tk-var">dev</span> = {
+  <span class="tk-prop">nome</span>: <span class="tk-str">"Maria Eduarda"</span>,
+  <span class="tk-prop">curso</span>: <span class="tk-str">"ADS · UNIPÊ"</span>,
+  <span class="tk-prop">cidade</span>: <span class="tk-str">"João Pessoa - PB"</span>,
+
+  <span class="tk-prop">stack</span>: [
+    <span class="tk-str">"HTML"</span>, <span class="tk-str">"CSS"</span>, <span class="tk-str">"JavaScript"</span>, <span class="tk-str">"TypeScript"</span>,
+    <span class="tk-str">"React"</span>, <span class="tk-str">"Vite"</span>, <span class="tk-str">"PHP"</span>, <span class="tk-str">"Python"</span>,
+    <span class="tk-str">"MySQL"</span>, <span class="tk-str">"Font Awesome"</span>, <span class="tk-str">"JSDelivr"</span>,
+    <span class="tk-str">"Parallax.js"</span>, <span class="tk-str">"PHPMailer"</span>
+  ],
+
+  <span class="tk-prop">cafe</span>: <span class="tk-bool">false</span>,
+  <span class="tk-prop">buscando</span>: [
+    <span class="tk-str" data-i18n="about.code1">"novos projetos"</span>,
+    <span class="tk-str" data-i18n="about.code2">"oportunidades de estágio ou trabalho em desenvolvimento"</span>
+  ]
+};</code></pre>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
          3. MINHAS SKILLS (tecnologias e ferramentas)
          ========================================================= -->
       <section class="section" id="tecnologias">
         <div class="container">
           <header class="section__head reveal">
-            <span class="section__index">01.</span>
+            <span class="section__index">02.</span>
             <h2 class="section__title" data-i18n="skills.title">
               Minhas Skills
             </h2>
@@ -326,6 +374,28 @@
               <span class="tech__cat" data-i18n="tech.language"
                 >linguagem</span
               >
+            </li>
+            <li class="tech reveal" style="--tech-color: #3178c6">
+              <i
+                class="fa-solid fa-file-code tech__icon"
+                aria-hidden="true"
+              ></i>
+              <span class="tech__name">TypeScript</span>
+              <span class="tech__cat" data-i18n="tech.language"
+                >linguagem</span
+              >
+            </li>
+            <li class="tech reveal" style="--tech-color: #61dafb">
+              <i class="fa-brands fa-react tech__icon" aria-hidden="true"></i>
+              <span class="tech__name">React</span>
+              <span class="tech__cat" data-i18n="tech.library"
+                >biblioteca</span
+              >
+            </li>
+            <li class="tech reveal" style="--tech-color: #bd34fe">
+              <i class="fa-solid fa-bolt tech__icon" aria-hidden="true"></i>
+              <span class="tech__name">Vite</span>
+              <span class="tech__cat" data-i18n="tech.build">build</span>
             </li>
             <li class="tech reveal" style="--tech-color: #8892bf">
               <i class="fa-brands fa-php tech__icon" aria-hidden="true"></i>
@@ -399,7 +469,7 @@
       <section class="section" id="projetos">
         <div class="container">
           <header class="section__head reveal">
-            <span class="section__index">02.</span>
+            <span class="section__index">03.</span>
             <h2 class="section__title" data-i18n="projects.title">
               Projetos em destaque
             </h2>
@@ -689,7 +759,7 @@
       <section class="section section--contact" id="contato">
         <div class="container">
           <header class="section__head section__head--center reveal">
-            <span class="section__index">03.</span>
+            <span class="section__index">04.</span>
             <h2 class="section__title" data-i18n="contact.title">
               Conecte-se comigo
             </h2>

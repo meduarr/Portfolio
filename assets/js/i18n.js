@@ -24,6 +24,7 @@ const I18N = {
     "header.tagline": "// My digital space",
     "nav.label": "Main navigation",
     "nav.home": "home",
+    "nav.about": "about",
     "nav.skills": "skills",
     "nav.projects": "projects",
     "nav.contact": "contact",
@@ -43,6 +44,12 @@ const I18N = {
     "hero.ctaContact": "Get in touch",
     "hero.scrollLabel": "Scroll to the next section",
 
+    /* Sobre Mim */
+    "about.title": "About Me",
+    "about.subtitle": "A little about the person behind the code.",
+    "about.code1": '"new projects"',
+    "about.code2": '"internship or job opportunities in development"',
+
 
     /* Minhas Skills */
     "skills.title": "My Skills",
@@ -55,6 +62,7 @@ const I18N = {
     "tech.icons": "icons",
     "tech.library": "library",
     "tech.email": "email",
+    "tech.build": "build",
 
     /* Projetos */
     "projects.title": "Featured projects",

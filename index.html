@@ -3,10 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Maria Eduarda | Desenvolvedora</title>
+    <title data-i18n="meta.title">Maria Eduarda | Desenvolvedora</title>
     <meta
       name="description"
       content="Portfólio de Maria Eduarda — desenvolvedora apaixonada por transformar ideias em soluções reais com tecnologia."
+      data-i18n-attr="content:meta.description"
     />
     <meta name="theme-color" content="#07060c" />
 
@@ -46,15 +47,81 @@
       <div class="bg-orb bg-orb--2"></div>
     </div>
 
+    <!--
+      TRADUÇÃO (PT/EN)
+      O texto em português fica aqui no HTML. Elementos com data-i18n="chave"
+      recebem a versão em inglês definida em assets/js/i18n.js.
+      data-i18n-attr="atributo:chave" traduz atributos (aria-label, content...).
+    -->
+
     <!-- =========================================================
        1. CABEÇALHO
        ========================================================= -->
     <header class="header" id="header">
       <div class="container header__inner">
-        <a href="#inicio" class="brand" aria-label="Ir para o início">
+        <a
+          href="#inicio"
+          class="brand"
+          aria-label="Ir para o início"
+          data-i18n-attr="aria-label:header.brandLabel"
+        >
           <span class="brand__name">Maria Eduarda</span>
-          <span class="brand__tagline">// Meu espaço digital</span>
+          <span class="brand__tagline" data-i18n="header.tagline"
+            >// Meu espaço digital</span
+          >
         </a>
+
+        <nav
+          class="nav"
+          id="nav"
+          aria-label="Navegação principal"
+          data-i18n-attr="aria-label:nav.label"
+        >
+          <a href="#inicio" class="nav__link is-active" data-i18n="nav.home"
+            >início</a
+          >
+          <a href="#tecnologias" class="nav__link" data-i18n="nav.skills"
+            >skills</a
+          >
+          <a href="#projetos" class="nav__link" data-i18n="nav.projects"
+            >projetos</a
+          >
+          <a
+            href="#contato"
+            class="nav__link nav__link--cta"
+            data-i18n="nav.contact"
+            >contato</a
+          >
+        </nav>
+
+        <!-- Seletor de idioma -->
+        <div
+          class="lang-switch"
+          role="group"
+          aria-label="Idioma"
+          data-i18n-attr="aria-label:lang.label"
+        >
+          <button
+            type="button"
+            class="lang-switch__btn is-active"
+            data-lang="pt"
+            aria-pressed="true"
+            lang="pt-BR"
+            title="Português"
+          >
+            PT
+          </button>
+          <button
+            type="button"
+            class="lang-switch__btn"
+            data-lang="en"
+            aria-pressed="false"
+            lang="en"
+            title="English"
+          >
+            EN
+          </button>
+        </div>
 
         <!-- Botão do menu (visível só no celular/tablet) -->
         <button
@@ -66,13 +133,6 @@
         >
           <span></span><span></span><span></span>
         </button>
-
-        <nav class="nav" id="nav" aria-label="Navegação principal">
-          <a href="#inicio" class="nav__link is-active">início</a>
-          <a href="#tecnologias" class="nav__link">tecnologias</a>
-          <a href="#projetos" class="nav__link">projetos</a>
-          <a href="#contato" class="nav__link nav__link--cta">contato</a>
-        </nav>
       </div>
     </header>
 
@@ -84,7 +144,11 @@
         <div class="container hero__inner">
           <!-- Lado esquerdo: logo ME -->
           <div class="hero__logo-wrap reveal">
-            <div class="logo-me" aria-label="Logo com as iniciais ME">
+            <div
+              class="logo-me"
+              aria-label="Logo com as iniciais ME"
+              data-i18n-attr="aria-label:hero.logoLabel"
+            >
               <div class="logo-me__ring" aria-hidden="true"></div>
               <div class="logo-me__core">
                 <span class="logo-me__bracket" aria-hidden="true">&lt;</span>
@@ -105,12 +169,20 @@
             <!-- Mini "status" estilo terminal -->
             <div class="status-chip">
               <span class="status-chip__dot"></span>
-              <span>Aberta a novos projetos</span>
+              <span data-i18n="hero.status">Aberta a novos projetos</span>
             </div>
           </div>
 
           <!-- Lado direito: saudação, nome e texto -->
           <div class="hero__content">
+            <!-- Mensagem de fim de ano: remova este parágrafo depois das festas -->
+            <p class="season-chip reveal">
+              <span class="season-chip__emoji" aria-hidden="true">🎄</span>
+              <span data-i18n="hero.season"
+                >Boas festas e um 2027 cheio de códigos!</span
+              >
+            </p>
+
             <p class="hero__hello reveal">
               <span class="hero__prompt" aria-hidden="true">&gt;_</span>
               <span id="typed" data-text="Hello World!">Hello World!</span
@@ -121,13 +193,65 @@
               Maria <span class="gradient-text">Eduarda</span>
             </h1>
 
+            <!-- Redes profissionais -->
+            <ul
+              class="hero__social reveal"
+              aria-label="Redes profissionais"
+              data-i18n-attr="aria-label:hero.socialLabel"
+            >
+              <li>
+                <a
+                  href="https://github.com/meduarr"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-link social-link--github"
+                >
+                  <i class="fa-brands fa-github" aria-hidden="true"></i>
+                  <span>GitHub</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.linkedin.com/in/mariaeduarda-ms"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-link social-link--linkedin"
+                >
+                  <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+                  <span>LinkedIn</span>
+                </a>
+              </li>
+              <!-- Currículo: para atualizar, substitua o PDF em assets/docs/ -->
+              <li class="social-group">
+                <a
+                  href="assets/docs/curriculo-maria-eduarda.pdf"
+                  target="_blank"
+                  rel="noopener"
+                  class="social-link social-link--cv"
+                >
+                  <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+                  <span data-i18n="hero.cv">Currículo</span>
+                </a>
+                <a
+                  href="assets/docs/curriculo-maria-eduarda.pdf"
+                  download="Curriculo-Maria-Eduarda.pdf"
+                  class="social-link social-link--cv social-link--icon"
+                  aria-label="Baixar currículo (PDF)"
+                  title="Baixar currículo (PDF)"
+                  data-i18n-attr="aria-label:hero.cvDownload,title:hero.cvDownload"
+                >
+                  <i class="fa-solid fa-download" aria-hidden="true"></i>
+                </a>
+              </li>
+            </ul>
+
             <p class="hero__role reveal">
               <i class="fa-solid fa-code" aria-hidden="true"></i>
-              Desenvolvedora
+              <span data-i18n="hero.role">Desenvolvedora</span>
             </p>
 
             <!-- Texto de apresentação: edite à vontade -->
-            <p class="hero__text reveal">
+            <p class="hero__text reveal" data-i18n="hero.text">
               Desenvolvo soluções que tornam o dia a dia mais simples e
               eficiente.
               <strong>Brincando com código,</strong> uma desenvolvedora
@@ -137,11 +261,11 @@
 
             <div class="hero__actions reveal">
               <a href="#projetos" class="btn btn--primary">
-                Ver projetos
+                <span data-i18n="hero.ctaProjects">Ver projetos</span>
                 <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
               </a>
               <a href="#contato" class="btn btn--ghost">
-                Fale comigo
+                <span data-i18n="hero.ctaContact">Fale comigo</span>
                 <i class="fa-regular fa-paper-plane" aria-hidden="true"></i>
               </a>
             </div>
@@ -153,36 +277,40 @@
           href="#tecnologias"
           class="scroll-hint"
           aria-label="Rolar para a próxima seção"
+          data-i18n-attr="aria-label:hero.scrollLabel"
         >
           <span></span>
         </a>
       </section>
 
       <!-- =========================================================
-         3. TECNOLOGIAS E FERRAMENTAS
+         3. MINHAS SKILLS (tecnologias e ferramentas)
          ========================================================= -->
       <section class="section" id="tecnologias">
         <div class="container">
           <header class="section__head reveal">
             <span class="section__index">01.</span>
-            <h2 class="section__title">Tecnologias e ferramentas</h2>
-            <p class="section__subtitle">
-              Linguagens, bibliotecas e ferramentas com as quais já coloquei a
-              mão no código.
+            <h2 class="section__title" data-i18n="skills.title">
+              Minhas Skills
+            </h2>
+            <p class="section__subtitle" data-i18n="skills.subtitle">
+              Tecnologias e ferramentas que uso para dar vida aos projetos.
             </p>
           </header>
 
           <!--
           Para adicionar uma tecnologia, copie um <li class="tech"> e troque:
           - o ícone (https://fontawesome.com/icons)
-          - o nome e a categoria
+          - o nome e a categoria (e a tradução da categoria em assets/js/i18n.js)
           - a cor em style="--tech-color: ..."
         -->
           <ul class="tech-grid">
             <li class="tech reveal" style="--tech-color: #e34f26">
               <i class="fa-brands fa-html5 tech__icon" aria-hidden="true"></i>
               <span class="tech__name">HTML</span>
-              <span class="tech__cat">estrutura</span>
+              <span class="tech__cat" data-i18n="tech.structure"
+                >estrutura</span
+              >
             </li>
             <li class="tech reveal" style="--tech-color: #2965f1">
               <i
@@ -190,27 +318,33 @@
                 aria-hidden="true"
               ></i>
               <span class="tech__name">CSS</span>
-              <span class="tech__cat">estilo</span>
+              <span class="tech__cat" data-i18n="tech.style">estilo</span>
             </li>
             <li class="tech reveal" style="--tech-color: #f7df1e">
               <i class="fa-brands fa-js tech__icon" aria-hidden="true"></i>
               <span class="tech__name">JavaScript</span>
-              <span class="tech__cat">linguagem</span>
+              <span class="tech__cat" data-i18n="tech.language"
+                >linguagem</span
+              >
             </li>
             <li class="tech reveal" style="--tech-color: #8892bf">
               <i class="fa-brands fa-php tech__icon" aria-hidden="true"></i>
               <span class="tech__name">PHP</span>
-              <span class="tech__cat">back-end</span>
+              <span class="tech__cat" data-i18n="tech.backend">back-end</span>
             </li>
             <li class="tech reveal" style="--tech-color: #ffd343">
               <i class="fa-brands fa-python tech__icon" aria-hidden="true"></i>
               <span class="tech__name">Python</span>
-              <span class="tech__cat">linguagem</span>
+              <span class="tech__cat" data-i18n="tech.language"
+                >linguagem</span
+              >
             </li>
             <li class="tech reveal" style="--tech-color: #4b9bbe">
               <i class="fa-solid fa-database tech__icon" aria-hidden="true"></i>
               <span class="tech__name">MySQL</span>
-              <span class="tech__cat">banco de dados</span>
+              <span class="tech__cat" data-i18n="tech.database"
+                >banco de dados</span
+              >
             </li>
             <li class="tech reveal" style="--tech-color: #538dd7">
               <i
@@ -218,7 +352,7 @@
                 aria-hidden="true"
               ></i>
               <span class="tech__name">Font Awesome</span>
-              <span class="tech__cat">ícones</span>
+              <span class="tech__cat" data-i18n="tech.icons">ícones</span>
             </li>
             <li class="tech reveal" style="--tech-color: #e84d3d">
               <i
@@ -234,7 +368,9 @@
                 aria-hidden="true"
               ></i>
               <span class="tech__name">Parallax.js</span>
-              <span class="tech__cat">biblioteca</span>
+              <span class="tech__cat" data-i18n="tech.library"
+                >biblioteca</span
+              >
             </li>
             <li class="tech reveal" style="--tech-color: #34d399">
               <i
@@ -242,7 +378,7 @@
                 aria-hidden="true"
               ></i>
               <span class="tech__name">PHPMailer</span>
-              <span class="tech__cat">e-mail</span>
+              <span class="tech__cat" data-i18n="tech.email">e-mail</span>
             </li>
           </ul>
         </div>
@@ -252,15 +388,24 @@
          4. PROJETOS EM DESTAQUE
          Cada card tem sua própria identidade via variáveis CSS:
          --accent (cor principal) e --accent-2 (cor secundária).
+
+         Detalhes (botão "Start"):
+         - data-image: captura da tela inicial (deixe vazio para usar a
+           ilustração do card)
+         - data-github: repositório do projeto (ou o perfil)
+         - data-site: endereço do site publicado (deixe vazio se não houver)
+         - .project__details: texto da "finalidade"
          ========================================================= -->
       <section class="section" id="projetos">
         <div class="container">
           <header class="section__head reveal">
             <span class="section__index">02.</span>
-            <h2 class="section__title">Projetos em destaque</h2>
-            <p class="section__subtitle">
-              Do primeiro script em Python a um e-commerce completo: um pouco da
-              minha evolução.
+            <h2 class="section__title" data-i18n="projects.title">
+              Projetos em destaque
+            </h2>
+            <p class="section__subtitle" data-i18n="projects.subtitle">
+              De sites institucionais a um sistema completo de gestão: um pouco
+              da minha evolução.
             </p>
           </header>
 
@@ -269,6 +414,9 @@
             <article
               class="project reveal"
               style="--accent: #d8b4fe; --accent-2: #f0abfc"
+              data-image="assets/img/projetos/dalete.webp"
+              data-site="https://daletecabral.site.je/"
+              data-github="https://github.com/meduarr"
             >
               <div class="project__preview">
                 <div class="project__window">
@@ -279,13 +427,20 @@
                   <i class="fa-solid fa-brain" aria-hidden="true"></i>
                 </div>
                 <span class="project__number">01</span>
+                <button type="button" class="project__start">
+                  <span class="project__start-pill">
+                    <i class="fa-solid fa-play" aria-hidden="true"></i> Start
+                  </span>
+                </button>
               </div>
               <div class="project__body">
-                <span class="project__type">Site institucional</span>
-                <h3 class="project__title">
+                <span class="project__type" data-i18n="p1.type"
+                  >Site institucional</span
+                >
+                <h3 class="project__title" data-i18n="p1.title">
                   Site Profissional <span>| Psicóloga Dálete Cabral</span>
                 </h3>
-                <p class="project__desc">
+                <p class="project__desc" data-i18n="p1.desc">
                   Site institucional para uma psicóloga, com apresentação
                   profissional, informações sobre seus serviços e canais de
                   contato.
@@ -300,7 +455,10 @@
                     class="fa-solid fa-wand-magic-sparkles"
                     aria-hidden="true"
                   ></i>
-                  Desenvolvido com apoio de inteligência artificial (Claude)
+                  <span data-i18n="projects.aiNote"
+                    >Desenvolvido com apoio de inteligência artificial
+                    (Claude)</span
+                  >
                 </p>
                 <a
                   href="https://daletecabral.site.je/"
@@ -308,12 +466,20 @@
                   rel="noopener noreferrer"
                   class="project__link"
                 >
-                  Acessar site
+                  <span data-i18n="projects.visit">Acessar site</span>
                   <i
                     class="fa-solid fa-arrow-up-right-from-square"
                     aria-hidden="true"
                   ></i>
                 </a>
+                <div class="project__details" hidden>
+                  <p data-field="goal" data-i18n="p1.goal">
+                    Apresentar a profissional e sua abordagem (Terapia
+                    Cognitivo-Comportamental), explicar os serviços oferecidos e
+                    facilitar o agendamento de consultas pelos canais de contato
+                    e pelo WhatsApp.
+                  </p>
+                </div>
               </div>
             </article>
 
@@ -321,6 +487,9 @@
             <article
               class="project reveal"
               style="--accent: #fb923c; --accent-2: #22d3ee"
+              data-image="assets/img/projetos/tambau.webp"
+              data-site="https://tambau.web1337.net/"
+              data-github="https://github.com/meduarr"
             >
               <div class="project__preview">
                 <div class="project__window">
@@ -331,13 +500,20 @@
                   <i class="fa-solid fa-umbrella-beach" aria-hidden="true"></i>
                 </div>
                 <span class="project__number">02</span>
+                <button type="button" class="project__start">
+                  <span class="project__start-pill">
+                    <i class="fa-solid fa-play" aria-hidden="true"></i> Start
+                  </span>
+                </button>
               </div>
               <div class="project__body">
-                <span class="project__type">Projeto de extensão</span>
+                <span class="project__type" data-i18n="p2.type"
+                  >Projeto de extensão</span
+                >
                 <h3 class="project__title">
                   Feirinha de Tambaú <span>| João Pessoa – PB</span>
                 </h3>
-                <p class="project__desc">
+                <p class="project__desc" data-i18n="p2.desc">
                   Site desenvolvido em um projeto de extensão universitária para
                   divulgar informações sobre a Feirinha de Tambaú, em João
                   Pessoa – PB.
@@ -352,7 +528,10 @@
                     class="fa-solid fa-wand-magic-sparkles"
                     aria-hidden="true"
                   ></i>
-                  Desenvolvido com apoio de inteligência artificial (Claude)
+                  <span data-i18n="projects.aiNote"
+                    >Desenvolvido com apoio de inteligência artificial
+                    (Claude)</span
+                  >
                 </p>
                 <a
                   href="https://tambau.web1337.net/"
@@ -360,105 +539,144 @@
                   rel="noopener noreferrer"
                   class="project__link"
                 >
-                  Acessar site
+                  <span data-i18n="projects.visit">Acessar site</span>
                   <i
                     class="fa-solid fa-arrow-up-right-from-square"
                     aria-hidden="true"
                   ></i>
                 </a>
+                <div class="project__details" hidden>
+                  <p data-field="goal" data-i18n="p2.goal">
+                    Divulgar a Feirinha de Tambaú, apresentando a feira, seus
+                    comerciantes, o artesanato e a gastronomia típica, e
+                    incentivar o consumo consciente e a economia sustentável.
+                  </p>
+                </div>
               </div>
             </article>
 
-            <!-- Projeto 3: Urban Prime -->
-            <article
-              class="project reveal"
-              style="--accent: #facc15; --accent-2: #a78bfa"
-            >
-              <div class="project__preview">
-                <div class="project__window">
-                  <span></span><span></span><span></span>
-                  <span class="project__url">urbanprime.ct.ws</span>
-                </div>
-                <div class="project__visual">
-                  <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
-                </div>
-                <span class="project__number">03</span>
-              </div>
-              <div class="project__body">
-                <span class="project__type">E-commerce</span>
-                <h3 class="project__title">
-                  Urban Prime <span>| Loja virtual</span>
-                </h3>
-                <p class="project__desc">
-                  E-commerce com cadastro, login e recuperação de senha. A
-                  recuperação envia um link por e-mail usando PHPMailer.
-                </p>
-                <ul class="project__tags">
-                  <li>PHP</li>
-                  <li>MySQL</li>
-                  <li>HTML</li>
-                  <li>CSS</li>
-                  <li>JavaScript</li>
-                  <li>PHPMailer</li>
-                  <li>Font Awesome</li>
-                  <li>Parallax.js</li>
-                  <li>JSDelivr</li>
-                </ul>
-                <a
-                  href="https://urbanprime.ct.ws/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="project__link"
-                >
-                  Acessar site
-                  <i
-                    class="fa-solid fa-arrow-up-right-from-square"
-                    aria-hidden="true"
-                  ></i>
-                </a>
-              </div>
-            </article>
-
-            <!-- Projeto 4: Sistema de Atendimento (UNIPÊ) -->
+            <!-- Projeto 3: SnackFlow -->
             <article
               class="project reveal"
               style="--accent: #4ade80; --accent-2: #38bdf8"
+              data-image=""
+              data-site=""
+              data-github="https://github.com/meduarr/snackflow-system"
             >
               <div class="project__preview">
                 <div class="project__window">
                   <span></span><span></span><span></span>
-                  <span class="project__url">github.com/meduarr/projetooo</span>
+                  <span class="project__url"
+                    >github.com/meduarr/snackflow-system</span
+                  >
                 </div>
-                <div class="project__visual project__visual--terminal">
-                  <code>
-                    <span class="t-muted">$</span> python atendimento.py<br />
-                    <span class="t-accent">&gt;</span> Mesa 4: pedido recebido ✓
-                  </code>
+                <div class="project__visual">
+                  <i class="fa-solid fa-burger" aria-hidden="true"></i>
                 </div>
-                <span class="project__number">04</span>
+                <span class="project__number">03</span>
+                <button type="button" class="project__start">
+                  <span class="project__start-pill">
+                    <i class="fa-solid fa-play" aria-hidden="true"></i> Start
+                  </span>
+                </button>
               </div>
               <div class="project__body">
-                <span class="project__type">Projeto acadêmico · UNIPÊ</span>
-                <h3 class="project__title">
-                  Sistema de Atendimento <span>| Restaurantes</span>
+                <span class="project__type" data-i18n="p4.type"
+                  >Sistema desktop · Gestão</span
+                >
+                <h3 class="project__title" data-i18n="p4.title">
+                  SnackFlow <span>| Gestão para lanchonetes</span>
                 </h3>
-                <p class="project__desc">
-                  Simulação de um sistema de atendimento para restaurantes,
-                  desenvolvida em dupla no primeiro período da graduação em
-                  Análise e Desenvolvimento de Sistemas.
+                <p class="project__desc" data-i18n="p4.desc">
+                  Sistema de gerenciamento para lanchonetes: pedidos com
+                  numeração automática, acompanhamento da cozinha em tempo real,
+                  controle de caixa e relatórios de vendas.
                 </p>
                 <ul class="project__tags">
                   <li>Python</li>
+                  <li>CustomTkinter</li>
+                  <li>SQLite</li>
                 </ul>
                 <a
-                  href="https://github.com/meduarr/projetooo"
+                  href="https://github.com/meduarr/snackflow-system"
                   target="_blank"
                   rel="noopener noreferrer"
                   class="project__link"
                 >
-                  Ver no GitHub
+                  <span data-i18n="projects.github">Ver no GitHub</span>
                   <i class="fa-brands fa-github" aria-hidden="true"></i>
                 </a>
+                <div class="project__details" hidden>
+                  <p data-field="goal" data-i18n="p4.goal">
+                    Organizar o fluxo de pedidos do balcão à cozinha, com
+                    numeração automática, pagamento em dinheiro, PIX ou cartão
+                    (com cálculo de troco), abertura e fechamento de caixa e
+                    relatórios de vendas, tudo salvo em SQLite, sem perder
+                    dados.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Projeto 4: Barbearia Prime -->
+            <article
+              class="project reveal"
+              style="--accent: #6b93ff; --accent-2: #3a6be0"
+              data-image="assets/img/projetos/barbearia.webp"
+              data-site="https://barbeariaprime.site.je/"
+              data-github="https://github.com/meduarr/Barbearia-Prime"
+            >
+              <div class="project__preview">
+                <div class="project__window">
+                  <span></span><span></span><span></span>
+                  <span class="project__url">barbeariaprime.site.je</span>
+                </div>
+                <div class="project__visual">
+                  <i class="fa-solid fa-scissors" aria-hidden="true"></i>
+                </div>
+                <span class="project__number">04</span>
+                <button type="button" class="project__start">
+                  <span class="project__start-pill">
+                    <i class="fa-solid fa-play" aria-hidden="true"></i> Start
+                  </span>
+                </button>
+              </div>
+              <div class="project__body">
+                <span class="project__type" data-i18n="p5.type"
+                  >Site com agendamento</span
+                >
+                <h3 class="project__title" data-i18n="p5.title">
+                  Barbearia Prime <span>| Agendamento online</span>
+                </h3>
+                <p class="project__desc" data-i18n="p5.desc">
+                  Site para barbearia com catálogo de cortes e serviços, busca e
+                  filtros por categoria, promoções e formulário de agendamento
+                  com escolha de data e horário.
+                </p>
+                <ul class="project__tags">
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>JavaScript</li>
+                </ul>
+                <a
+                  href="https://barbeariaprime.site.je/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project__link"
+                >
+                  <span data-i18n="projects.visit">Acessar site</span>
+                  <i
+                    class="fa-solid fa-arrow-up-right-from-square"
+                    aria-hidden="true"
+                  ></i>
+                </a>
+                <div class="project__details" hidden>
+                  <p data-field="goal" data-i18n="p5.goal">
+                    Reunir em um só lugar o catálogo de cortes e serviços, a
+                    busca com filtros por categoria, as promoções e um
+                    formulário de agendamento com escolha de data e horário.
+                  </p>
+                </div>
               </div>
             </article>
           </div>
@@ -472,8 +690,10 @@
         <div class="container">
           <header class="section__head section__head--center reveal">
             <span class="section__index">03.</span>
-            <h2 class="section__title">Conecte-se comigo</h2>
-            <p class="section__subtitle">
+            <h2 class="section__title" data-i18n="contact.title">
+              Conecte-se comigo
+            </h2>
+            <p class="section__subtitle" data-i18n="contact.subtitle">
               Tem uma ideia, uma oportunidade ou só quer trocar uma ideia sobre
               código? Me chama!
             </p>
@@ -494,7 +714,9 @@
                 aria-hidden="true"
               ></i>
               <span class="contact__label">WhatsApp</span>
-              <span class="contact__value">Vamos conversar</span>
+              <span class="contact__value" data-i18n="contact.whatsapp"
+                >Vamos conversar</span
+              >
               <i
                 class="fa-solid fa-arrow-right contact__arrow"
                 aria-hidden="true"
@@ -571,15 +793,91 @@
           <span class="accent">&lt;/&gt;</span>
           <strong>Maria Eduarda</strong> · <span id="year">2026</span>
         </p>
-        <a href="#inicio" class="footer__top" aria-label="Voltar ao topo">
+        <a
+          href="#inicio"
+          class="footer__top"
+          aria-label="Voltar ao topo"
+          data-i18n-attr="aria-label:footer.top"
+        >
           <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
         </a>
       </div>
     </footer>
 
+    <!-- =========================================================
+       DETALHES DO PROJETO (aberto pelo botão "Start")
+       O conteúdo é preenchido via JS a partir do card clicado.
+       ========================================================= -->
+    <dialog class="modal" id="projectModal" aria-labelledby="modalTitle">
+      <div class="modal__panel">
+        <button
+          type="button"
+          class="modal__close"
+          id="modalClose"
+          aria-label="Fechar detalhes"
+          data-i18n-attr="aria-label:modal.close"
+        >
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+
+        <div class="modal__grid">
+          <!-- Imagem da tela inicial -->
+          <figure class="modal__media" id="modalMedia"></figure>
+
+          <!-- Informações -->
+          <div class="modal__info">
+            <span class="project__type" id="modalType"></span>
+            <h3 class="modal__title" id="modalTitle"></h3>
+
+            <h4 class="modal__heading">
+              <i class="fa-solid fa-bullseye" aria-hidden="true"></i>
+              <span data-i18n="modal.goal">Finalidade</span>
+            </h4>
+            <p class="modal__text" id="modalGoal"></p>
+
+            <ul class="project__tags" id="modalTags"></ul>
+
+            <!-- Links: mesmo padrão visual dos links abaixo do nome -->
+            <div class="modal__links">
+              <a
+                href="https://github.com/meduarr"
+                id="modalGithub"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link social-link--github"
+              >
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                <span>GitHub</span>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/mariaeduarda-ms"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link social-link--linkedin"
+              >
+                <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+                <span>LinkedIn</span>
+              </a>
+              <a
+                href="#"
+                id="modalSite"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link social-link--site"
+              >
+                <i class="fa-solid fa-globe" aria-hidden="true"></i>
+                <span data-i18n="modal.site">Site</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
     <!-- Aviso (toast) usado pelo JavaScript -->
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+    <script src="assets/js/i18n.js"></script>
     <script src="assets/js/main.js"></script>
   </body>
 </html>

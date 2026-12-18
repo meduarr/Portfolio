@@ -8,8 +8,9 @@
    5. Cabeçalho
    6. Apresentação (hero) + logo ME
    7. Seções (títulos)
-   8. Tecnologias
+   8. Tecnologias (Minhas Skills)
    9. Projetos
+   9.1 Detalhes do projeto (modal)
    10. Contato
    11. Rodapé e toast
    12. Animações
@@ -260,6 +261,7 @@ button {
   align-items: baseline;
   gap: 14px;
   min-width: 0;
+  margin-right: auto;
 }
 
 .brand__name {
@@ -335,6 +337,37 @@ button {
 .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
 .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
 .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Seletor de idioma PT/EN */
+.lang-switch {
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+}
+
+.lang-switch__btn {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 5px 11px;
+  border-radius: 999px;
+  color: var(--muted);
+  transition: color 0.25s, background 0.25s, box-shadow 0.25s;
+}
+
+.lang-switch__btn:hover {
+  color: #fff;
+}
+
+.lang-switch__btn.is-active {
+  color: #fff;
+  background: linear-gradient(135deg, var(--purple-500), var(--purple-600));
+  box-shadow: 0 4px 14px -6px var(--glow);
+}
 
 /* 6. APRESENTAÇÃO (HERO) -------------------------------------------------- */
 .hero {
@@ -458,6 +491,30 @@ button {
 }
 
 /* --- Conteúdo do hero --- */
+
+/* Mensagem sazonal (fim de ano) */
+.season-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 16px 7px 12px;
+  margin-bottom: 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background:
+    linear-gradient(90deg, rgba(74, 222, 128, 0.08), rgba(139, 92, 246, 0.08));
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-soft);
+}
+
+.season-chip__emoji {
+  font-size: 1.1rem;
+  line-height: 1;
+  display: inline-block;
+  transform-origin: 50% 100%;
+  animation: sway 3s ease-in-out infinite;
+}
 .hero__hello {
   font-family: var(--font-mono);
   font-size: clamp(1.1rem, 2.4vw, 1.45rem);
@@ -489,6 +546,66 @@ button {
   line-height: 1.02;
   letter-spacing: -0.04em;
   margin-bottom: 16px;
+}
+
+/* Links das redes profissionais (abaixo do nome) */
+.hero__social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+/* Botão de rede social: nome da plataforma + ícone oficial.
+   Usado abaixo do nome e nos detalhes dos projetos. */
+.social-link {
+  --brand: var(--purple-400);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text);
+  transition: transform 0.3s var(--ease), border-color 0.3s, background 0.3s,
+    box-shadow 0.3s;
+}
+
+.social-link i {
+  font-size: 1.15rem;
+  color: var(--brand);
+}
+
+.social-link:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 14%, transparent);
+  box-shadow: 0 8px 24px -12px var(--brand);
+}
+
+.social-link--github { --brand: #f0f6fc; }
+.social-link--linkedin { --brand: #0a66c2; }
+.social-link--cv { --brand: var(--purple-300); }
+.social-link--site { --brand: var(--accent, var(--purple-400)); }
+
+.social-link[hidden] {
+  display: none;
+}
+
+/* Botão só com ícone (baixar currículo) */
+.social-link--icon {
+  justify-content: center;
+  width: 42px;
+  padding: 9px 0;
+}
+
+/* Currículo: "abrir" + "baixar" lado a lado */
+.social-group {
+  display: flex;
+  gap: 6px;
 }
 
 .hero__role {
@@ -685,6 +802,11 @@ button {
     box-shadow 0.45s var(--ease);
 }
 
+/* Com número ímpar de projetos, o último card ocupa a linha inteira */
+.project:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 /* Luz que segue o mouse (posição definida via JS em --mx / --my) */
 .project::before {
   content: "";
@@ -816,6 +938,82 @@ button {
   -webkit-text-stroke: 1px rgba(255, 255, 255, 0.1);
 }
 
+/* Botão "Start": aparece ao passar o mouse e abre os detalhes */
+.project__start {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  background: rgba(7, 6, 12, 0.55);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  opacity: 0;
+  transition: opacity 0.35s var(--ease);
+}
+
+.project__start-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  color: #0b0914;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 10px 30px -8px color-mix(in srgb, var(--accent) 70%, transparent);
+  transform: translateY(10px) scale(0.92);
+  transition: transform 0.4s var(--ease), box-shadow 0.3s;
+}
+
+.project__start-pill i {
+  font-size: 0.8rem;
+}
+
+.project:hover .project__start,
+.project__start:focus-visible {
+  opacity: 1;
+}
+
+.project:hover .project__start-pill,
+.project__start:focus-visible .project__start-pill {
+  transform: none;
+}
+
+.project__start:hover .project__start-pill {
+  box-shadow: 0 14px 38px -6px color-mix(in srgb, var(--accent) 85%, transparent);
+}
+
+.project__start:focus-visible {
+  outline-offset: -4px;
+}
+
+/* Sem JavaScript o botão não tem função */
+.no-js .project__start {
+  display: none;
+}
+
+/* Telas de toque (sem hover): "Start" fica sempre visível no canto */
+@media (hover: none) {
+  .project__start {
+    opacity: 1;
+    place-items: end;
+    padding: 14px;
+    background: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .project__start-pill {
+    transform: none;
+    padding: 8px 16px;
+    font-size: 0.82rem;
+  }
+}
+
 .project__body {
   display: flex;
   flex-direction: column;
@@ -901,6 +1099,155 @@ button {
   color: #0b0914;
   gap: 14px;
   box-shadow: 0 8px 26px -10px var(--accent);
+}
+
+/* 9.1 DETALHES DO PROJETO (MODAL) ----------------------------------------- */
+body.modal-open {
+  overflow: hidden;
+}
+
+.modal {
+  --accent: var(--purple-400);
+  --accent-2: var(--purple-600);
+  width: min(1080px, calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.modal::backdrop {
+  background: rgba(7, 6, 12, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.modal[open] {
+  animation: modal-in 0.45s var(--ease);
+}
+
+.modal[open]::backdrop {
+  animation: fade-in 0.35s ease;
+}
+
+.modal__panel {
+  position: relative;
+  padding: 28px;
+  border-radius: calc(var(--radius) + 4px);
+  background:
+    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 45%),
+    var(--bg-elevated);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  box-shadow: 0 30px 80px -30px color-mix(in srgb, var(--accent) 50%, transparent);
+}
+
+.modal__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 5;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: rgba(7, 6, 12, 0.6);
+  transition: border-color 0.3s, background 0.3s, transform 0.3s var(--ease);
+}
+
+.modal__close:hover {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  transform: rotate(90deg);
+}
+
+.modal__grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 36px;
+  align-items: center;
+}
+
+/* A imagem reaproveita a "janela" do card */
+.modal__media .project__preview {
+  height: auto;
+  aspect-ratio: 16 / 11;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.modal__media .project__visual {
+  font-size: 5.5rem;
+}
+
+.modal__shot {
+  position: absolute;
+  top: 52px;
+  left: 14px;
+  z-index: 1;
+  width: calc(100% - 28px);
+  height: calc(100% - 66px);
+  object-fit: cover;
+  object-position: top;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #0b0914;
+}
+
+.modal__info {
+  padding-right: 24px;
+}
+
+.modal__info .project__type {
+  display: block;
+}
+
+.modal__title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin-bottom: 22px;
+}
+
+.modal__title span {
+  display: block;
+  font-size: 0.6em;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.modal__heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.modal__text {
+  color: var(--text-soft);
+  font-size: 0.97rem;
+  margin-bottom: 20px;
+}
+
+.modal__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
 }
 
 /* 10. CONTATO ------------------------------------------------------------- */
@@ -1026,7 +1373,8 @@ button {
   left: 50%;
   bottom: 24px;
   z-index: 200;
-  transform: translate(-50%, 140%);
+  transform: translate(-50%, calc(100% + 40px));
+  visibility: hidden;
   max-width: calc(100% - 32px);
   padding: 12px 20px;
   border-radius: 12px;
@@ -1034,11 +1382,12 @@ button {
   border: 1px solid var(--border-strong);
   font-size: 0.9rem;
   box-shadow: 0 10px 40px -10px var(--glow);
-  transition: transform 0.45s var(--ease);
+  transition: transform 0.45s var(--ease), visibility 0.45s;
 }
 
 .toast.is-visible {
   transform: translate(-50%, 0);
+  visibility: visible;
 }
 
 /* 12. ANIMAÇÕES ----------------------------------------------------------- */
@@ -1098,6 +1447,20 @@ button {
   to { transform: translate(80px, 60px) scale(1.1); }
 }
 
+@keyframes sway {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(24px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
 /* Respeita quem prefere menos movimento */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -1134,6 +1497,7 @@ button {
   }
 
   .hero__hello,
+  .hero__social,
   .hero__actions { justify-content: center; }
 
   .hero__text { margin-left: auto; margin-right: auto; }
@@ -1145,6 +1509,12 @@ button {
   .projects { grid-template-columns: 1fr; }
 
   .section { padding: 90px 0; }
+
+  .modal__grid { grid-template-columns: 1fr; gap: 26px; }
+  .modal__info { padding-right: 0; }
+  .modal__close { top: 12px; right: 12px; }
+
+  .lang-switch { margin-right: 4px; }
 
   /* Menu vira painel suspenso */
   .nav-toggle { display: flex; }
@@ -1196,6 +1566,15 @@ button {
   .container { padding: 0 16px; }
 
   .brand { flex-direction: column; gap: 0; }
+  .header__inner { gap: 10px; }
+  .lang-switch__btn { padding: 5px 9px; font-size: 0.7rem; }
+
+  .season-chip { font-size: 0.72rem; padding: 6px 12px 6px 10px; }
+  .social-link { padding: 8px 16px; font-size: 0.85rem; }
+
+  .modal { width: calc(100% - 20px); max-height: calc(100dvh - 20px); }
+  .modal__panel { padding: 18px; }
+  .modal__links .social-link { flex: 1 1 auto; justify-content: center; }
   .brand__name { font-size: 1.05rem; }
   .brand__tagline { font-size: 0.7rem; }
 
